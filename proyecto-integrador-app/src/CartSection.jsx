@@ -28,6 +28,7 @@ function CartSection({
         <div className="cart-orders">
           {cartItems.map((item) => (
             <article key={item.cartItemId} className="cart-order-card">
+              <img src={item.image} alt={item.name} className="cart-order-image" loading="lazy" />
               <label className="cart-check-row">
                 <input
                   type="checkbox"
@@ -37,6 +38,7 @@ function CartSection({
                 <span>Seleccionar</span>
               </label>
               <h3>{item.name}</h3>
+              <p className="cart-order-tag">{item.tag}</p>
               <p className="order-date">{item.price}</p>
               <p>Categoria: {item.category}</p>
             </article>
@@ -80,6 +82,8 @@ CartSection.propTypes = {
       price: PropTypes.string.isRequired,
       priceValue: PropTypes.number.isRequired,
       category: PropTypes.string.isRequired,
+      tag: PropTypes.string.isRequired,
+      image: PropTypes.string.isRequired,
     }),
   ).isRequired,
   selectedItemIds: PropTypes.arrayOf(PropTypes.number).isRequired,

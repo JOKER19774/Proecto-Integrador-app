@@ -169,9 +169,11 @@ function App() {
       price: product.price,
       priceValue: parsePrice(product.price),
       category: product.category ?? 'General',
+      tag: product.tag ?? 'Producto',
+      image: product.image,
     }
     setCartItems((previous) => [...previous, cartItem])
-    setFeedback(`${product.name} agregado al carrito.`)
+    setFeedback(`${product.name} agregado al carrito. Puedes seguir eligiendo articulos.`)
   }
 
   const handleClearCart = () => {
@@ -202,7 +204,7 @@ function App() {
       previous.filter((item) => !selectedItemIds.includes(item.cartItemId)),
     )
     setSelectedItemIds([])
-    setFeedback(`Compra terminada. Total: $${total.toFixed(2)}.`)
+    setFeedback(`Compra realizada. Total: $${total.toFixed(2)}.`)
   }
 
   const handleCancelPurchase = () => {
